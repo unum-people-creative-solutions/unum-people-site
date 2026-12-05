@@ -5,7 +5,7 @@ const PASSOS = [
   {
     n: 1,
     titulo: 'Conte do seu negócio',
-    texto: 'Escreva o nome, o que você faz e a cidade. A IA monta os textos, o visual e as seções em segundos. Quer outro visual? Troque entre onze modelos quando quiser, e o que você escreveu fica.',
+    texto: 'Escreva o nome, o que você faz e a cidade. A IA monta os textos, o visual e as seções em segundos. Quer outro visual? Troque entre doze modelos quando quiser, e o que você escreveu fica.',
   },
   {
     n: 2,

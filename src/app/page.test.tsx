@@ -146,8 +146,8 @@ describe('Home "A ponte" — Como funciona (RF-03)', () => {
     expect(itens).toHaveLength(3);
 
     const passos = [
-      // lp-saude-psicologia CA-45: a vitrine passa a onze modelos.
-      ['Conte do seu negócio', 'Escreva o nome, o que você faz e a cidade. A IA monta os textos, o visual e as seções em segundos. Quer outro visual? Troque entre onze modelos quando quiser, e o que você escreveu fica.'],
+      // doze-modelos CA-1 (issue #59): com o l12 Fachada, a vitrine passa a doze modelos.
+      ['Conte do seu negócio', 'Escreva o nome, o que você faz e a cidade. A IA monta os textos, o visual e as seções em segundos. Quer outro visual? Troque entre doze modelos quando quiser, e o que você escreveu fica.'],
       ['Escreva do seu jeito', 'Toque num texto para mudar, troque fotos e cores, ou peça a mudança em palavras e aceite só o que gostar. Você vê a página mudar na hora.'],
       ['Publique e receba', 'Pague só quando decidir publicar. O botão de WhatsApp já sai funcionando e, depois de contratar, você continua editando e publicando quando quiser, sem pagar por alteração.'],
     ];
