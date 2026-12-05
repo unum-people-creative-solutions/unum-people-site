@@ -27,7 +27,7 @@ async function carregar(env: { E2E_DEV_PORT?: string; CI?: string }): Promise<Co
 function confere(config: Config, porta: number) {
   expect(config.use?.baseURL).toBe(`http://localhost:${porta}`);
   expect(config.webServer?.url).toBe(`http://localhost:${porta}`);
-  expect(config.webServer?.command).toContain(`--port ${porta}`);
+  expect(config.webServer?.command?.match(/--port (\d+)/)?.[1]).toBe(String(porta));
 }
 
 describe('porta do e2e do site', () => {
