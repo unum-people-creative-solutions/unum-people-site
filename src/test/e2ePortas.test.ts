@@ -103,4 +103,12 @@ describe('porta do e2e do site', () => {
     expect(lock.packages['node_modules/@playwright/test'].version).toBe('1.61.1');
     expect(lock.packages['node_modules/playwright-core'].version).toBe('1.61.1');
   });
+
+  it('a imagem do docker-compose.test.yml traz a mesma versão do Playwright que o package.json fixa', () => {
+    const pkg = JSON.parse(ler('package.json'));
+    const fixada = { ...pkg.dependencies, ...pkg.devDependencies }['@playwright/test'];
+    expect(fixada).toBe('1.61.1');
+    const imagem = ler('docker-compose.test.yml').match(/^\s*image:\s*(\S+)\s*$/m)?.[1];
+    expect(imagem).toBe(`mcr.microsoft.com/playwright:v${fixada}-jammy`);
+  });
 });
