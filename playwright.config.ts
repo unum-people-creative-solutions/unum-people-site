@@ -1,4 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import { portaDoE2e } from './tests/e2e/portas';
+
+const porta = portaDoE2e();
+const origem = `http://localhost:${porta}`;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -8,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: origem,
     trace: 'on-first-retry',
   },
   projects: [
@@ -34,8 +38,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
+    command: `npm run dev -- --port ${porta}`,
+    url: origem,
+    // Nunca reaproveita servidor: com a porta ocupada a execução falha, em vez de testar outro processo.
+    reuseExistingServer: false,
   },
 });
