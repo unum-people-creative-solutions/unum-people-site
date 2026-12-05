@@ -27,6 +27,7 @@ Casa institucional da marca (`unumpeople.com.br`) e porta de entrada para o conf
 | Variável | Padrão | Uso |
 |---|---|---|
 | `NEXT_PUBLIC_LP_BUILDER_URL` | `https://unumpeople.app` | Endereço do LP Builder (sem barra final). Lida só em `src/lib/links.ts`; é embutida no build, então muda com novo build. |
+| `E2E_DEV_PORT` | `3500` | Porta do `next dev` que o `npm run test:e2e` sobe. Inteiro de 1024 a 65535, fora de 3000 e 3150; valor inválido falha ao carregar a configuração. Se a porta estiver ocupada, a execução falha (não reaproveita servidor). |
 
 A identificação da empresa exibida no rodapé fica em `src/lib/empresa.ts` (cópia da constante do LP Builder). Na navegação **Produto** do rodapé, **Página para saúde** leva a `{LP}/saude` por `lpSaude()`, logo depois de **Montar minha página**.
 
